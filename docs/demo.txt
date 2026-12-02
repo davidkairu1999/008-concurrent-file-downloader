@@ -1,0 +1,53 @@
+PROJECT 008 — ACTUAL INSTALLED CLI / SYNTHETIC LOOPBACK DEMONSTRATION
+All payloads are synthetic; no external or private files were downloaded.
+A deliberate checksum failure demonstrates independent success and cleanup.
+Commands below use sanitized placeholders for local paths.
+
+$ file-downloader download <manifest> --output-dir <new-directory> --workers 3 --allow-loopback-http --format text
+SUCCESS alpha.txt: 14 bytes; 0.0195s
+  SHA-256: ef425ec96caf3d79b288aac22ef5ca0097393213d09be9bd947df1758334fe64
+SUCCESS beta.txt: 13 bytes; 0.0193s
+  SHA-256: 2ed18965886676eca457cfd0cccf012b6a70c65065bfa438f7ad203b9b5ec063
+FAILED bad.txt: 13 bytes; 0.0187s
+  SHA-256 checksum mismatch; file was not published.
+Summary: 2 succeeded, 1 failed; 40 bytes received.
+exit status: 1 (intentional mixed result)
+
+$ python -I -m file_downloader download <manifest> --output-dir <new-directory> --workers 3 --allow-loopback-http --format json
+{
+  "results": [
+    {
+      "filename": "alpha.txt",
+      "status": "success",
+      "bytes_received": 14,
+      "sha256": "ef425ec96caf3d79b288aac22ef5ca0097393213d09be9bd947df1758334fe64",
+      "elapsed_seconds": 0.014056708983844146,
+      "diagnostic": null
+    },
+    {
+      "filename": "beta.txt",
+      "status": "success",
+      "bytes_received": 13,
+      "sha256": "2ed18965886676eca457cfd0cccf012b6a70c65065bfa438f7ad203b9b5ec063",
+      "elapsed_seconds": 0.013943332975031808,
+      "diagnostic": null
+    },
+    {
+      "filename": "bad.txt",
+      "status": "failed",
+      "bytes_received": 13,
+      "sha256": null,
+      "elapsed_seconds": 0.013298874982865527,
+      "diagnostic": "SHA-256 checksum mismatch; file was not published."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "success": 2,
+    "failed": 1,
+    "bytes_received": 40
+  }
+}
+exit status: 1 (intentional mixed result)
+
+Verified: both entry points; two complete files; failed file absent; no owned temporary files remain.

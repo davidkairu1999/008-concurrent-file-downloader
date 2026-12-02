@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project100-file-downloader"
+version = "1.0.0"
+description = "A bounded concurrent downloader with verified streaming and no-clobber publication"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{name = "David Kairu"}]
+dependencies = []
+
+[project.scripts]
+file-downloader = "file_downloader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --basetemp=.qa/pytest"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = [".qa"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+branch = true
+source = ["file_downloader"]
+
+[tool.coverage.report]
+show_missing = true
